@@ -8,6 +8,7 @@ import 'presentation/blocs/tools/tools_bloc.dart';
 import 'presentation/blocs/bookings/bookings_bloc.dart';
 import 'presentation/screens/auth/login_screen.dart';
 import 'presentation/screens/dashboard/dashboard_screen.dart';
+import 'presentation/screens/bookings/voice_booking_screen.dart';
 import 'presentation/screens/clients/clients_list_screen.dart';
 import 'presentation/screens/tools/tools_list_screen.dart';
 import 'presentation/screens/bookings/bookings_list_screen.dart';
@@ -98,6 +99,16 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ],
       ),
+      floatingActionButton: FloatingActionButton.large(
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const VoiceBookingScreen()),
+          );
+        },
+        backgroundColor: Colors.orange,
+        child: const Icon(Icons.mic, size: 32, color: Colors.white),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
 }

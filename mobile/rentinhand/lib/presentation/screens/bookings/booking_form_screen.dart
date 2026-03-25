@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../data/models/booking_model.dart';
 import '../../../data/models/client_model.dart';
 import '../../../data/models/tool_model.dart';
+import '../../../data/models/voice_result_model.dart';
 import '../../blocs/bookings/bookings_bloc.dart';
 import '../../blocs/bookings/bookings_event.dart';
 import '../../blocs/bookings/bookings_state.dart';
@@ -13,7 +14,8 @@ import '../../blocs/tools/tools_state.dart';
 
 class BookingFormScreen extends StatefulWidget {
   final BookingModel? booking;
-  const BookingFormScreen({super.key, this.booking});
+  final VoiceResultModel? voiceResult;
+  const BookingFormScreen({super.key, this.booking, this.voiceResult});
   @override
   State<BookingFormScreen> createState() => _BookingFormScreenState();
 }
@@ -39,6 +41,21 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
       _endDate = widget.booking!.endDate;
       _priceController.text = widget.booking!.totalPrice?.toString() ?? '';
       _notesController.text = widget.booking!.notes ?? '';
+    } else if (widget.voiceResult != null) {
+      // Pre-fill from Voice AI result
+      if (widget.voiceResult!.startDate != null) {
+        final parsed = DateTime.tryParse(widget.voiceResult!.startDate!);
+        if (parsed != null) _startDate = parsed;
+      }
+      if (widget.voiceResult!.endDate != null) {
+        _endDate = DateTime.tryParse(widget.voiceResult!.endDate!);
+      }
+      if (widget.voiceResult!.totalPrice != null) {
+        _priceController.text = widget.voiceResult!.totalPrice!.toString();
+      }
+      if (widget.voiceResult!.notes != null) {
+        _notesController.text = widget.voiceResult!.notes!;
+      }
     }
   }
 
