@@ -13,23 +13,12 @@ class VoiceBookingScreen extends StatefulWidget {
 
 class _VoiceBookingScreenState extends State<VoiceBookingScreen> {
   final _textController = TextEditingController();
-  bool _isRecording = false;
+  final bool _isRecording = false;
 
   @override
   void dispose() {
     _textController.dispose();
     super.dispose();
-  }
-
-  void _processVoice() {
-    final text = _textController.text.trim();
-    if (text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Введите или произнесите текст')),
-      );
-      return;
-    }
-    context.read<VoiceBloc>().add(VoiceProcessText(text));
   }
 
   void _confirmAndFill(VoiceResultModel result) {
@@ -143,7 +132,9 @@ class _VoiceBookingScreenState extends State<VoiceBookingScreen> {
                         child: ElevatedButton.icon(
                           onPressed: state is VoiceProcessing
                               ? null
-                              : () => ctx.read<VoiceBloc>().add(VoiceProcessText(_textController.text.trim())),
+                              : () => ctx.read<VoiceBloc>().add(
+                                    VoiceProcessText(_textController.text.trim()),
+                                  ),
                           icon: state is VoiceProcessing
                               ? const SizedBox(
                                   width: 16,

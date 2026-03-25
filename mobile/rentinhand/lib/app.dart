@@ -6,9 +6,12 @@ import 'presentation/blocs/auth/auth_state.dart';
 import 'presentation/blocs/clients/clients_bloc.dart';
 import 'presentation/blocs/tools/tools_bloc.dart';
 import 'presentation/blocs/bookings/bookings_bloc.dart';
+import 'presentation/blocs/dashboard/dashboard_bloc.dart';
+import 'presentation/blocs/reports/reports_bloc.dart';
 import 'presentation/screens/auth/login_screen.dart';
 import 'presentation/screens/dashboard/dashboard_screen.dart';
 import 'presentation/screens/bookings/voice_booking_screen.dart';
+import 'presentation/screens/reports/reports_screen.dart';
 import 'presentation/screens/clients/clients_list_screen.dart';
 import 'presentation/screens/tools/tools_list_screen.dart';
 import 'presentation/screens/bookings/bookings_list_screen.dart';
@@ -24,6 +27,8 @@ class RentInHandApp extends StatelessWidget {
         BlocProvider(create: (_) => ClientsBloc()),
         BlocProvider(create: (_) => ToolsBloc()),
         BlocProvider(create: (_) => BookingsBloc()),
+        BlocProvider(create: (_) => DashboardBloc()),
+        BlocProvider(create: (_) => ReportsBloc()),
       ],
       child: MaterialApp(
         title: 'RentInHand',
@@ -67,6 +72,7 @@ class _MainScreenState extends State<MainScreen> {
     ClientsListScreen(),
     ToolsListScreen(),
     BookingsListScreen(),
+    ReportsScreen(),
   ];
 
   @override
