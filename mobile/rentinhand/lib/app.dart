@@ -3,16 +3,27 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'presentation/blocs/auth/auth_bloc.dart';
 import 'presentation/blocs/auth/auth_event.dart';
 import 'presentation/blocs/auth/auth_state.dart';
+import 'presentation/blocs/clients/clients_bloc.dart';
+import 'presentation/blocs/tools/tools_bloc.dart';
+import 'presentation/blocs/bookings/bookings_bloc.dart';
 import 'presentation/screens/auth/login_screen.dart';
 import 'presentation/screens/dashboard/dashboard_screen.dart';
+import 'presentation/screens/clients/clients_list_screen.dart';
+import 'presentation/screens/tools/tools_list_screen.dart';
+import 'presentation/screens/bookings/bookings_list_screen.dart';
 
 class RentInHandApp extends StatelessWidget {
   const RentInHandApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => AuthBloc()..add(AuthCheckRequested()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => AuthBloc()..add(AuthCheckRequested())),
+        BlocProvider(create: (_) => ClientsBloc()),
+        BlocProvider(create: (_) => ToolsBloc()),
+        BlocProvider(create: (_) => BookingsBloc()),
+      ],
       child: MaterialApp(
         title: 'RentInHand',
         debugShowCheckedModeBanner: false,
@@ -31,11 +42,61 @@ class RentInHandApp extends StatelessWidget {
               );
             }
             if (state is AuthAuthenticated) {
-              return const DashboardScreen();
+              return const MainScreen();
             }
             return const LoginScreen();
           },
         ),
+      ),
+    );
+  }
+}
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  int _index = 0;
+
+  final _screens = const [
+    DashboardScreen(),
+    ClientsListScreen(),
+    ToolsListScreen(),
+    BookingsListScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(index: _index, children: _screens),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Главная',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people_outlined),
+            selectedIcon: Icon(Icons.people),
+            label: 'Клиенты',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.build_outlined),
+            selectedIcon: Icon(Icons.build),
+            label: 'Инструменты',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.calendar_today_outlined),
+            selectedIcon: Icon(Icons.calendar_today),
+            label: 'Бронирования',
+          ),
+        ],
       ),
     );
   }
